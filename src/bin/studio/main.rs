@@ -1,7 +1,8 @@
+#[cfg_attr(feature = "palace", path = "hall.rs")]
 mod atlas;
 use axiom_atlas::{
-    art::{Lab, draw},
-    story::Film,
+    edition::{Lab, STOPS, draw},
+    story::{Film, media},
 };
 use base64::{Engine, engine::general_purpose::STANDARD};
 use image::{
@@ -24,6 +25,19 @@ use std::{
 const WIDTH: u32 = 1920;
 const HEIGHT: u32 = 1080;
 const FPS: usize = 24;
+const NAME: &str = if cfg!(feature = "palace") {
+    "The Infinite Palace"
+} else {
+    "Where Math Begins"
+};
+fn export(ext: &str) -> String {
+    let stem = if cfg!(feature = "palace") {
+        "Axioms-II"
+    } else {
+        "Axioms"
+    };
+    media(&format!("{stem}.{ext}"))
+}
 const FONTS: [&str; 4] = [
     "DMSerifDisplay-Regular",
     "DMSerifDisplay-Italic",
@@ -38,7 +52,7 @@ struct Studio {
 }
 impl Studio {
     fn new() -> Self {
-        let film = Film::new(&fs::read_to_string("out/times.txt").unwrap());
+        let film = Film::new(&fs::read_to_string(media("times.txt")).unwrap());
         let mut options = Options::default();
         for font in FONTS {
             options
@@ -50,7 +64,7 @@ impl Studio {
             .map(|name| {
                 (
                     name,
-                    image::open(format!("out/{name}.jpg"))
+                    image::open(media(&format!("{name}.jpg")))
                         .unwrap()
                         .into_rgba8()
                         .into_raw(),
@@ -77,13 +91,13 @@ impl Studio {
     fn contact(&self) {
         let mut sheet = RgbaImage::new(
             4 * 448,
-            ((self.film.cues.len() + 3) as u32).div_ceil(4) * 252,
+            ((self.film.cues.len() + STOPS.len()) as u32).div_ceil(4) * 252,
         );
         for (index, cue) in self.film.cues.iter().enumerate() {
             let time = cue.start + (cue.end - cue.start) * 0.82;
             self.thumb(&mut sheet, index, time, None);
         }
-        for (index, chapter) in [1, 4, 6].into_iter().enumerate() {
+        for (index, chapter) in STOPS.into_iter().enumerate() {
             self.thumb(
                 &mut sheet,
                 self.film.cues.len() + index,
@@ -91,7 +105,7 @@ impl Studio {
                 Lab::for_chapter(chapter),
             );
         }
-        sheet.save("out/frames.png").unwrap();
+        sheet.save(media("frames.png")).unwrap();
     }
     fn thumb(&self, sheet: &mut RgbaImage, index: usize, time: f64, lab: Option<Lab>) {
         let image = RgbaImage::from_raw(WIDTH, HEIGHT, self.render(time, lab)).unwrap();
@@ -105,8 +119,8 @@ impl Studio {
     }
     fn caption_files(&self) {
         let mut srt = String::new();
-        let mut markers = String::from(";FFMETADATA1\ntitle=Axioms: Where Math Begins\n");
-        for (index, cue) in self.film.cues.iter().enumerate() {
+        let mut markers = format!(";FFMETADATA1\ntitle=Axioms: {NAME}\n");
+        for cue in &self.film.cues {
             if cue.beat == 0 {
                 markers += &format!(
                     "[CHAPTER]\nTIMEBASE=1/1000\nSTART={:.0}\nEND={:.0}\ntitle={}\n",
@@ -115,7 +129,15 @@ impl Studio {
                     self.film.titles[cue.chapter]
                 );
             }
-            let mut text = cue.text.to_string();
+        }
+        for (index, caption) in self
+            .film
+            .cues
+            .iter()
+            .flat_map(|cue| &cue.captions)
+            .enumerate()
+        {
+            let mut text = caption.text.to_string();
             if text.len() > 49 {
                 let middle = text
                     .match_indices(' ')
@@ -127,12 +149,12 @@ impl Studio {
             srt += &format!(
                 "{}\n{} --> {}\n{text}\n\n",
                 index + 1,
-                stamp(cue.start),
-                stamp(cue.end + 0.12)
+                stamp(caption.start),
+                stamp(caption.end)
             );
         }
-        fs::write("out/Axioms.srt", srt).unwrap();
-        fs::write("out/chapters.txt", markers).unwrap();
+        fs::write(export("srt"), srt).unwrap();
+        fs::write(media("chapters.txt"), markers).unwrap();
     }
     fn movie(&self) {
         self.caption_files();
@@ -152,11 +174,11 @@ impl Studio {
                 "-i",
                 "pipe:0",
                 "-i",
-                "out/mix.wav",
+                &media("mix.wav"),
                 "-i",
-                "out/Axioms.srt",
+                &export("srt"),
                 "-i",
-                "out/chapters.txt",
+                &media("chapters.txt"),
                 "-map",
                 "0:v",
                 "-map",
@@ -187,7 +209,7 @@ impl Studio {
                 "language=eng",
                 "-movflags",
                 "+faststart",
-                "out/Axioms.mp4",
+                &export("mp4"),
             ])
             .stdin(Stdio::piped())
             .spawn()
@@ -211,7 +233,15 @@ impl Studio {
         assert!(encoder.wait().unwrap().success());
     }
     fn package(&self) {
-        let mut html = fs::read_to_string("player.html").unwrap();
+        let (title, notes) = if cfg!(feature = "palace") {
+            ("Axioms II · The Infinite Palace", "palace-notes.html")
+        } else {
+            ("Axioms · Where math begins", "sources.html")
+        };
+        let mut html = fs::read_to_string("player.html")
+            .unwrap()
+            .replace("@TITLE@", title)
+            .replace("@SOURCES@", &fs::read_to_string(notes).unwrap());
         for font in FONTS {
             html = html.replace(&format!("@{font}@"), &encode(&format!("assets/{font}.ttf")));
         }
@@ -222,7 +252,7 @@ impl Studio {
             "audio.mp3",
             "atlas_bg.wasm",
         ] {
-            html = html.replace(&format!("@{file}@"), &encode(&format!("out/{file}")));
+            html = html.replace(&format!("@{file}@"), &encode(&media(file)));
         }
         html = html
             .replace(
@@ -235,9 +265,12 @@ impl Studio {
                 .replace('&', "&amp;")
                 .replace('<', "&lt;"),
             )
-            .replace("@TIMES@", &fs::read_to_string("out/times.txt").unwrap())
-            .replace("@BINDINGS@", &fs::read_to_string("out/atlas.js").unwrap());
-        fs::write("out/Axioms.html", html).unwrap();
+            .replace("@TIMES@", &fs::read_to_string(media("times.txt")).unwrap())
+            .replace(
+                "@BINDINGS@",
+                &fs::read_to_string(media("atlas.js")).unwrap(),
+            );
+        fs::write(export("html"), html).unwrap();
     }
 }
 fn encode(file: &str) -> String {
@@ -271,7 +304,7 @@ fn main() {
                 .unwrap_or(0.0);
             RgbaImage::from_raw(WIDTH, HEIGHT, studio.render(time, None))
                 .unwrap()
-                .save("out/poster.png")
+                .save(media("poster.png"))
                 .unwrap()
         }
         _ => panic!("Use atlas, still, contact, movie, or package"),

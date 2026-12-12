@@ -1,5 +1,5 @@
 use crate::{
-    art::{Lab, draw, timetable},
+    edition::{Lab, STOPS, draw},
     story::Film,
 };
 use std::{cell::RefCell, fmt::Write, rc::Rc};
@@ -9,7 +9,13 @@ use web_sys::{
     KeyboardEvent,
 };
 
-const STOPS: [usize; 3] = [1, 4, 6];
+#[cfg(not(feature = "palace"))]
+use crate::art::timetable;
+#[cfg(feature = "palace")]
+mod experiments;
+#[cfg(feature = "palace")]
+use experiments::EXPERIMENTS;
+#[cfg(not(feature = "palace"))]
 const EXPERIMENTS: [&str; 3] = [
     "Try two flight schedules",
     "Change the triangle",
@@ -48,6 +54,7 @@ struct Player {
     panel: String,
     lab: Option<Lab>,
     captions: bool,
+    caption: &'static str,
     position: f64,
     cue: usize,
     paused: bool,
@@ -102,6 +109,7 @@ impl Player {
             panel: String::new(),
             lab: None,
             captions,
+            caption: "",
             position: 0.,
             cue: 0,
             paused: true,
@@ -171,6 +179,9 @@ impl Player {
         self.position = self.stop(chapter);
         self.audio.set_current_time(self.position);
         self.lab = Lab::for_chapter(chapter);
+        #[cfg(feature = "palace")]
+        let (prompt, controls, first) = experiments::controls(chapter);
+        #[cfg(not(feature = "palace"))]
         let (prompt, controls) = match chapter {
             1 => (
                 "Only Aspen to Boston is required. Can both schedules obey that rule?",
@@ -191,6 +202,7 @@ impl Player {
         el("player").class_list().add_1("trying").unwrap();
         self.update_lab();
         self.update(true);
+        #[cfg(not(feature = "palace"))]
         let first = match chapter {
             1 => "one",
             4 => "angle",
@@ -200,6 +212,11 @@ impl Player {
         el("stage").scroll_into_view_with_bool(true);
     }
     fn update_lab(&self) {
+        #[cfg(feature = "palace")]
+        if let Some(lab) = self.lab {
+            experiments::explain(lab);
+        }
+        #[cfg(not(feature = "palace"))]
         match self.lab {
             Some(Lab::Flights(back)) => {
                 pressed("one", !back);
@@ -324,15 +341,23 @@ impl Player {
                 }
             }
             "lab" => self.start_lab(number),
+            #[cfg(feature = "palace")]
+            "floor" | "graph" | "flip" | "shuffle" | "centre" => {
+                self.lab = experiments::change(self.lab, name, number);
+                self.update_lab();
+            }
+            #[cfg(not(feature = "palace"))]
             "out" | "back" => {
                 self.lab = Some(Lab::Flights(name == "back"));
                 self.update_lab();
             }
+            #[cfg(not(feature = "palace"))]
             "reset" => {
                 input("angle").set_value("90");
                 self.lab = Some(Lab::Angle(90));
                 self.update_lab();
             }
+            #[cfg(not(feature = "palace"))]
             "rule" => {
                 if let Some(Lab::Clash(mask)) = self.lab {
                     self.lab = Some(Lab::Clash(mask ^ number as u8));
@@ -376,6 +401,14 @@ impl Player {
         let index = self.film.index(time);
         let cue = &self.film.cues[index];
         let changed = index != self.cue;
+        let caption = &cue.captions[cue
+            .captions
+            .partition_point(|part| part.start <= time)
+            .saturating_sub(1)];
+        if self.caption != caption.text {
+            self.caption = caption.text;
+            text("caption", self.caption);
+        }
         let playing = !paused;
         let ended = self.audio.ended() || time >= self.film.duration - 0.05;
         if force || self.paused != paused || changed {
@@ -395,7 +428,6 @@ impl Player {
             });
             show("start", paused && time < 0.05 && self.lab.is_none());
             text("where", self.film.titles[cue.chapter]);
-            text("caption", cue.text);
             attr(&format!("cue{}", self.cue), "aria-current", "false");
             attr(&format!("cue{index}"), "aria-current", "true");
             if self.panel == "chapters" {
@@ -460,6 +492,12 @@ impl Player {
             }
             "input" => match target.id().as_str() {
                 "seek" => self.seek(input("seek").value_as_number()),
+                #[cfg(feature = "palace")]
+                "lamps" | "travel" => {
+                    self.lab = experiments::change(self.lab, &target.id(), 0);
+                    self.update_lab();
+                }
+                #[cfg(not(feature = "palace"))]
                 "angle" => {
                     self.lab = Some(Lab::Angle(input("angle").value_as_number() as u32));
                     self.update_lab();

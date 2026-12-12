@@ -9,29 +9,3 @@ passengers p ˈ æ s ᵊ n ʤ ə ɹ z
 russell ɹ ˈ ʌ s ᵊ l
 straightest s t ɹ ˈ A t ə s t
 zfc z ˌ i ˌ ɛ f s ˈ i
-aczel ˈ æ k s ᵊ l
-arrows ˈ ɛ ɹ O z
-belongs b ɪ l ˈ ɔ ŋ z
-bernstein b ˈ ɜ ɹ n s t ˌ I n
-bisimulation b ˌ I s ɪ m j ə l ˈ A ʃ ə n
-candidates k ˈ æ n d ə d ˌ A t s
-cohen k ˈ O ə n
-columns k ˈ ɑ l ə m z
-describes d ə s k ɹ ˈ I b z
-descriptions d ə s k ɹ ˈ ɪ p ʃ ə n z
-designs d ɪ z ˈ I n z
-diameters d I ˈ æ m ə ɾ ə ɹ z
-dimensions d ɪ m ˈ ɛ n ʃ ə n z
-directions d ə ɹ ˈ ɛ k ʃ ə n z
-entries ˈ ɛ n t ɹ i z
-exists ɪ ɡ z ˈ ɪ s t s
-extensionality ɪ k s t ˌ ɛ n ʃ ə n ˈ æ l ə ɾ i
-extensions ɪ k s t ˈ ɛ n ʃ ə n z
-families f ˈ æ m ə l i z
-inhabitants ɪ n h ˈ æ b ə t ə n t s
-integers ˈ ɪ n t ə ʤ ə ɹ z
-labels l ˈ A b ᵊ l z
-makes m ˈ A k s
-outputs ˈ W t p ˌ ʊ t s
-preserves p ɹ ə z ˈ ɜ ɹ v z
-remembers ɹ ɪ m ˈ ɛ m b ə ɹ z

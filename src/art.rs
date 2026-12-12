@@ -3,7 +3,10 @@ use std::f64::consts::{PI, TAU};
 use std::fmt::Write;
 mod lessons;
 pub use lessons::timetable;
+#[cfg(feature = "palace")]
+pub mod palace;
 mod triangles;
+pub const STOPS: [usize; 3] = [1, 4, 6];
 
 pub type Point = (f64, f64);
 pub const CENTER: Point = (916., 346.);

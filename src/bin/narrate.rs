@@ -8,6 +8,7 @@ const MODEL: &str = ".tools/kokoro-multi-lang-v1_0";
 const ENGINE: &str =
     ".tools/sherpa-onnx-v2.0.4-win-x64-shared-MD-Release/bin/sherpa-onnx-offline-tts.exe";
 
+#[cfg(not(feature = "palace"))]
 fn speech((index, text): (usize, &&str)) -> Vec<f32> {
     let path = media(&format!("voice/{index:02}.wav"));
     let script = text
@@ -41,7 +42,15 @@ fn speech((index, text): (usize, &&str)) -> Vec<f32> {
         );
         fs::write(key, &script).unwrap();
     }
-    let mut wav = WavReader::open(&path).unwrap();
+    read_take(index, text, &path)
+}
+
+#[cfg(feature = "palace")]
+#[path = "voice/chatterbox.rs"]
+mod chatterbox;
+
+fn read_take(index: usize, text: &str, path: &str) -> Vec<f32> {
+    let mut wav = WavReader::open(path).unwrap();
     assert_eq!(
         (wav.spec().sample_rate, wav.spec().channels),
         (RATE as u32, 1)
@@ -68,6 +77,23 @@ fn speech((index, text): (usize, &&str)) -> Vec<f32> {
 
 fn seconds(samples: usize) -> f64 {
     samples as f64 / RATE as f64
+}
+
+#[cfg(feature = "palace")]
+fn caption_pause(clip: &[f32], fraction: f64) -> f64 {
+    let target = (clip.len() as f64 * fraction) as usize;
+    let quietest = clip
+        .as_chunks::<{ RATE / 20 }>()
+        .0
+        .iter()
+        .enumerate()
+        .map(|(index, samples)| (index * (RATE / 20) + RATE / 40, samples))
+        .filter(|(at, _)| at.abs_diff(target) < RATE * 3 / 5)
+        .min_by_key(|(at, samples)| {
+            let energy = samples.iter().map(|sample| sample.abs()).sum::<f32>();
+            (energy * 1000.) as usize + at.abs_diff(target) / 4
+        });
+    seconds(quietest.map_or(target, |(at, _)| at))
 }
 
 fn note(track: &mut [f32], at: f64, pitch: i32, level: f32, sustain: f32) {
@@ -210,15 +236,20 @@ fn score(film: &Film, track: &mut [f32]) {
 }
 
 fn main() {
+    #[cfg(not(feature = "palace"))]
     fs::create_dir_all(media("voice")).unwrap();
     let lines = SCRIPT
         .lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
         .collect::<Vec<_>>();
+    #[cfg(feature = "palace")]
+    let clips = chatterbox::generate(&lines);
+    #[cfg(not(feature = "palace"))]
     let pool = rayon::ThreadPoolBuilder::new()
         .num_threads(3)
         .build()
         .unwrap();
+    #[cfg(not(feature = "palace"))]
     let clips: Vec<_> = pool.install(|| lines.par_iter().enumerate().map(speech).collect());
     let mut track = Vec::new();
     let mut times = String::new();
@@ -238,8 +269,18 @@ fn main() {
             0.14
         };
         track.resize(track.len() + (lead * RATE as f64) as usize, 0.0);
-        track.extend(clips.next().unwrap());
-        times.push_str(&format!("{start:.5} {:.5}\n", seconds(track.len())));
+        let clip = clips.next().unwrap();
+        times.push_str(&format!(
+            "{start:.5} {:.5}",
+            seconds(track.len() + clip.len())
+        ));
+        #[cfg(feature = "palace")]
+        if let Some(at) = axiom_atlas::story::caption_break(line) {
+            let pause = seconds(track.len()) + caption_pause(&clip, at as f64 / line.len() as f64);
+            times.push_str(&format!(" {at} {pause:.5}"));
+        }
+        times.push('\n');
+        track.extend(clip);
         track.resize(
             track.len() + if line.ends_with('?') { 19500 } else { 11000 },
             0.0,

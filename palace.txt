@@ -1,144 +1,144 @@
 # A commission for eternity
 Someone has asked you to build a palace that never ends.
-Each room needs a number. Each floor needs tiles. Each window needs a lamp.
-And at the entrance, five identical square tiles must meet at one corner.
-Try that on your kitchen floor. Four fit. Where could the fifth one go?
-Keep that tile. We will need it at the very end.
-First, a small problem. Your building site has no numbers, no lengths, not even a single brick.
-All you get are sets, collections whose members are themselves sets.
-An axiom is a starting rule. A proof uses logic to work out what the rules commit us to.
-We will use a foundation called ZFC. Think of it as one building code for mathematics.
-Our plan has ten headings. Two stand for whole families of rules, one for each suitable formula.
-Some rules can even be proved from others. There is no single count for all of mathematics.
+Each room needs a number. Each floor needs tiles. And every window needs a lamp.
+There is just one rather awkward request. At the entrance, five identical square tiles must meet at one corner.
+Try that on your kitchen floor. Four fit perfectly. Where, exactly, does the fifth one go?
+Keep that tile. We shall need it at the very end.
+First, a small problem. There are no numbers yet. No lengths. Not even a single brick.
+Our building material is a collection, called a set. The things inside it are its members. Here, even the members are sets.
+An axiom is a rule we agree to start with. A proof is a chain of reasons showing what must follow.
+Which rules tell us what sets we can build? One popular rule book has a very short name. Z. F. C.
+Z for Zermelo. F for Fraenkel. Two mathematicians. And C? That stands for Choice, a rule about picking one thing from each collection.
+How many axioms? We’ll use ten headings. Two are recipes, each giving infinitely many rules. There’s no single count for all of mathematics.
 # An empty room
-Start with an empty room. Forget the walls. Keep only the collection of things inside.
-The empty set axiom says such a collection exists. We give it the name zero.
-Now draw a second empty room. Do we have two different empty sets?
-Extensionality says sets are equal exactly when they have the same members.
-Neither has a member the other lacks. So there is just one empty set.
-Here is our first little theorem. Existence came from one rule. Uniqueness came from another.
-Pairing says that given any two sets, there is a set containing exactly those two.
-Give it zero twice. Repeating a member does not make a second copy.
-The new set has one member, zero. An empty box and a box holding an empty box are different.
+Start with an empty room. Forget the walls. What, precisely, is in it?
+Nothing! The empty set axiom says that a collection with no members exists. Let us call it zero.
+Now, draw a second empty room. Have we got two different empty sets?
+Two sets are the same if, and only if, they have exactly the same members. That rule is called extensionality.
+Neither empty set has anything the other lacks. So there is only one empty set.
+We have proved our first theorem. A theorem is just a statement we can prove. One rule gave us existence. Another gave us uniqueness.
+Pairing says that, given any two sets, we can make a set containing exactly those two.
+Give it zero twice. A set lists what is there, not how many times you say it. So zero appears just once.
+An empty box, and a box holding an empty box. Quite different! The second box has one member.
 Call that new set one. Pair zero with one, and you have a set with two members.
-Name it two. Notice the design. Each number is the collection of all the smaller counting numbers, starting at zero.
+Call it two. Notice the design. Each number contains all the earlier ones, starting at zero.
 # A staircase without a roof
 How do we get three? Take two, and wrap a copy of two in a box of its own.
-Pair the two boxes. Now the union axiom lets us pour their contents into one collection.
-Out come zero, one, and two. The result is three.
-We have invented a machine. Keep the members you have, and add the old set itself as a new member.
-Run it a million times. Have we built a set containing every natural number?
-No. Any finite run ends on a last step. That is a real gap in the argument.
-The axiom of infinity gives us a set with two properties. It contains zero. It is closed under our machine.
-That means whenever a step is in the set, its successor is there too. There might be extras.
-Separation lets us filter an existing set by a precise condition.
-Keep just the steps that belong to every set with those two properties.
-Every such set has to contain them. The result is the smallest such staircase, the natural numbers.
-Now define addition by walking. Start at two. Take three steps. Where do you land?
-Three, four, five. And three trips of two steps from zero give six. That is multiplication.
+Put the two boxes together. The union axiom lets us pour their contents into one collection.
+Out come zero, one, and two. The result? Three.
+Here is our machine for making the next number. Keep every member. Then add the old set itself, as one new member.
+Run it a million times. Have we built a set containing every counting number?
+No! However many times we stop to count, there is a last step. We need a rule that goes further.
+The axiom of infinity gives us a set containing zero, with a promise. Whenever a step is in, the next one is in too.
+That guarantees every step we need. But what if the set contains other things as well?
+Separation is a filter. Write down a precise test, and keep just the members of an existing set that pass it.
+Here is the test. Would this step have to be in every set that starts with zero and keeps that promise?
+Keep only those steps. Now we have exactly the numbers zero, one, two, and so on. We call them the natural numbers.
+Now, addition is a walk. Start at two. Take three steps. Where do you land?
+Three. Four. Five! And three trips of two steps, starting from zero, give six. That is multiplication.
 # The ledger
 The builder has two tiles, but owes five. Our staircase has no place for that balance.
-Keep two columns instead. Tiles in, and tiles owed. Two against five.
+So, keep two columns in a notebook. Tiles in hand. Tiles owed. Two, against five.
 Four against seven tells the same story. Both accounts need three more tiles to break even.
-We can check this without negative numbers. Cross the accounts and add. Two plus seven equals four plus five.
-Bundle all the matching accounts into a single object. That bundle is the integer negative three.
-We made a new kind of number by deciding which descriptions count as the same.
-The stone cutter does it again. Half a tile is two quarters of a tile.
-Use a pair of integers, with a positive bottom number. Now cross multiply instead of adding.
-One times four equals two times two. Each bundle of matching fractions is one rational number.
-Even the order in a pair can be built from sets. Pack the first entry alone, then pack both together.
-The little inner package remembers which came first. We never smuggled in a new kind of brick.
+How can we check? Add across the diagonals. Two plus seven equals four plus five. Both make nine.
+Bundle all the matching accounts together. Call that bundle minus three. Whole numbers, their negatives, and zero are called integers.
+The trick is to treat different descriptions of the same balance as one number.
+Our stone cutter does it too. One half of a tile is the same amount as two quarters.
+A fraction uses a pair of integers. Keep the bottom one above zero. Now, multiply across the diagonals instead of adding.
+One times four equals two times two. We call a number you can write as a fraction a rational number.
+But how do we remember which number comes first? Make two packages. Put the first entry alone in one, and both entries in the other.
+A set of those packages records the order. The little package tells you which came first. No new building material!
 # The missing length
-Stretch a golden thread from one corner of a unit square to the opposite corner.
-Build a square on that thread. Four half tiles fit inside it. So its area is two.
-We need a length whose square is two. Will any fraction do?
-Suppose one works. Cancel every common factor first. Call the top and bottom numbers these two letters.
-The top number squared must equal twice the bottom number squared. So the top is even.
-Why? An odd number times an odd number stays odd.
-Write the top as twice some whole number. Substitute, and now the bottom squared is even too.
-Both numbers are divisible by two. But we already cancelled everything. No fraction works.
-Here is an extraordinary repair. Describe the missing length by all the fractions to its left.
-Take every negative fraction, and every nonnegative fraction whose square is less than two.
-There is no last fraction on that side. You can always squeeze in another.
-We call this lower collection a cut. We use the collection itself as a new number, the square root of two.
-All proper cuts like this, nonempty, closed downwards, with no greatest member, give the real line.
+Take a tile one metre on each side. Stretch a golden thread from one corner to the opposite corner.
+Build a square on that thread. Four half tiles fit inside. So the area is two square metres.
+Multiply the length by itself. That is called squaring it. Can any fraction give us two when squared?
+Suppose one can. Divide the top and bottom by any shared factors, until no whole number above one divides both exactly.
+Call the top number A, and the bottom number B. Then A squared is twice B squared. So A must be even.
+Why? An odd number times an odd number stays odd. It cannot possibly give us an even answer.
+The top number is twice some whole number. Call that whole number K. Then four times K squared is twice B squared. So B squared is even, too.
+Both numbers are divisible by two. But we cancelled every shared factor! That contradiction rules out every fraction.
+How do we name a length no fraction can reach? Describe it by all the fractions to its left, on a number line.
+Keep every negative fraction. For zero and positive fractions, keep just those whose square is less than two.
+There is no last fraction on that side. However close you get, you can always squeeze in another.
+We call this lower collection a cut. That set itself represents our missing length, the square root of two.
+Use every cut like this. Keep something, leave something out, include everything lower, and have no last member. You get the real number line.
 # A room of switches
-How can we collect all those cuts in one place? Look up at the windows.
+How could we collect all those cuts in one place? Look up at the windows.
 Three lamps. A lighting design is simply the set of lamps that are on.
 All dark is a design. So is all bright. How many are there altogether?
-Two choices per lamp. Two times two times two makes eight.
-Add one lamp. Every old design now comes in two versions. Our catalogue doubles.
-The power set axiom collects every subset of a given set into a single set.
-Apply it to the rational numbers. Every possible cut is somewhere in that enormous catalogue.
-Then use separation to keep exactly the cuts. One rule gives us the candidates. Another picks out the real line.
-Now give every step on our infinite staircase a lamp. Can we number all the lighting designs?
+Two choices per lamp. Two, times two, times two. Eight!
+Add one lamp. Every old design now has a twin, with that last light on. The catalogue doubles.
+Any selection of members is called a subset. The power set axiom gathers all possible subsets into one set.
+Try that with the fractions. Every cut is somewhere in the catalogue. Plenty of other selections have gaps.
+Now use separation. Filter out everything that is not a cut. One rule provides the candidates. Another gives us the real line.
+One last request. Give every step on our endless staircase a lamp. Can we number all the possible designs?
 # A pattern that escapes
-Imagine an architect claiming to have a complete list. One infinite row of switches for each natural number.
-We can only see a corner of it. Imagine the rows and columns continuing forever.
+The architect claims to have a complete list. One endless row of switches for each counting number.
+We can see only a corner of it. Imagine the rows, and the columns, going on for ever.
 Make a new row. Look at the first lamp in the first design. Do the opposite.
-Look at the second lamp in the second design. Reverse that one too.
-Keep going down the diagonal. At each address, our new row disagrees with that very row.
-Could the new design be row a million? No. Check lamp a million.
-We have beaten any proposed list. This is the heart of a proof by Cantor.
-Here is the same trick without lamps. Given any proposed catalogue, keep the addresses missing from their own entries.
-If that collection has an address, ask whether the address belongs to its own entry.
-It does exactly when it does not. So the catalogue cannot be complete.
-The power set is always bigger than the original set. There is no largest size of infinity.
+Now, the second lamp in the second design. Reverse that one, too.
+Keep going down the diagonal. At each position, our new row differs from the row with that number.
+Could our design be row number one million? Certainly not. Just check lamp number one million.
+We have beaten any list you care to give us. That is the heart of a proof by Georg Cantor.
+The trick even works without lamps. Label each entry with an address. Gather just the addresses missing from their own entries.
+Suppose this new collection has an address on the list. Does that address belong to its own entry?
+Say yes, and our rule leaves it out. Say no, and our rule puts it in! The list cannot be complete.
+So the set of all subsets is always bigger than the original. However large an infinity you find, there is a larger one.
 # Beyond the staircase
-Start with the natural numbers. Take the power set. Then take the power set again.
-Each floor is bigger than the last. We can describe floor number seven, or seventy, or any finite number.
-But can we collect all these floors into one tower? Remember the gap in our staircase argument.
+Start with the natural numbers. Collect all their subsets. Then collect all the subsets of that collection.
+Every floor is bigger than the last. We can describe floor seven, or seventy, or any floor with a counting number.
+But can we collect all those floors into one tower? Remember the gap in our staircase argument.
 Separation needs a set to filter. We have no obvious box big enough to start with.
-Replacement says that if a formula assigns exactly one output to each member of a set, the outputs form a set.
-Feed in the natural numbers. Assign to each number the floor reached after that many power set operations.
-Replacement gives us the whole collection of floors. Union gathers all their inhabitants.
-Now take the power set of that union. We have stepped beyond every finite floor in one move.
-There is a subtle distinction here. The whole tower fits inside a new set. It need not fit on any earlier floor.
+Replacement gives us another way. Give a precise rule with one result for each member of a set. The results form a set, too.
+Feed in the natural numbers. For each number, take that many trips through the power set machine. That gives the corresponding floor.
+Replacement builds the tower, one set containing every numbered floor. Union then gathers all their contents together.
+Now collect every subset of that union. In one move, we have stepped beyond every numbered floor.
+The tower fits inside a new set, even though no numbered floor is large enough to hold everything in the tower.
 # The room inside itself
 We have been putting boxes inside boxes. Can a box contain itself?
-Foundation says every nonempty set has a member with no members in common with the original set.
+The rule called Foundation says this. Take any nonempty set. At least one member has nothing inside it that also belongs to the original set.
 Picture a family of rooms. At least one contains none of the rooms in that family.
-A room containing only itself fails the test. So does a closed cycle of two rooms.
-Removing the rule does not force a loop to exist. For that, let us replace it with a different rule.
-Under an anti-foundation axiom due to Aczel, a pointed, reachable graph describes a unique set at its root.
-Read an arrow as contains. A single dot with a loop describes a set whose only member is itself.
-Now draw two dots pointing only at each other. Have we made two different sets?
-Unfold either picture. One child, then one child, forever. You can match every move in both directions.
-That matching is called a bisimulation. Under this rule, both pictures name the very same set.
+A room containing only itself fails the test. So does a closed circle of two rooms.
+Does dropping that rule make a loop exist? No! So, instead of just dropping it, let’s put a different rule in its place.
+Take a diagram of dots and arrows. Pick a starting dot from which you can reach every other dot. Aczel studied a rule called anti-foundation.
+Each dot now names exactly one set. Each arrow means contains. One dot with an arrow back to itself? A set containing only itself.
+Now draw two dots, each pointing only to the other. Have we made two different sets?
+Follow the arrows in either picture. One way out, then one way out, for ever. Every move in either picture has a match in the other.
+That two way matching has a name, bisimulation. Under this rule, both pictures describe the very same set.
 # The key maker
-Every room has a nonempty collection of keys. We want one key per room.
-For three rooms, just make three choices. Even a very long finite corridor is fine.
-For infinitely many rooms with numbered keys, take the smallest natural number in each room.
-But what if we have no labels, no ordering, no particular way of choosing?
-The axiom of choice guarantees a selection for any set of nonempty sets. It does not hand you a recipe.
-It has an astonishing equivalent. Every vector space has a basis, even in infinite dimensions.
-Think of arrows on the floor. Two independent directions let us describe every move with unique coordinates.
-Drop choice, and that universal guarantee is no longer a theorem. The familiar two directions still work.
-In some models without choice, there is even an infinite set from which you cannot list infinitely many distinct members.
-That does not make the set finite. It separates two meanings of infinite that choice normally ties together.
+Every room has a collection of keys, with at least one key in it. We want one key per room.
+For three rooms, just make three choices. Even a very long corridor is fine, provided it ends.
+For endlessly many rooms with numbered keys, we can still manage. Pick the key with the smallest counting number in each room.
+But suppose there are no labels. No ordering. No particular way of choosing. What then?
+The axiom of choice guarantees a selection for any set of nonempty sets. It promises a result, not a recipe.
+Take a world of arrows you can add and stretch. Mathematicians call that a vector space. A basis is a kit of building blocks for it.
+On the floor, use one arrow across and one up. Every move has exactly one description using those directions, scaled or reversed.
+The claim that every vector space has a basis is as strong as Choice. Each implies the other. Without Choice, the general claim can fail.
+Here is a stranger possibility. Without Choice, the other rules allow an infinite set with no endless list of distinct members.
+It is not a finite set. Yet you cannot pick out one different member for each counting number. Choice normally rules out that distinction.
 # A fork in infinity
-Our lights have one last secret. Their infinite designs are exactly as numerous as points on the real line.
-One direction is easy. List the fractions. Each cut tells you which of them to light.
-For the other direction, repeatedly divide a unit strip into thirds. A dark lamp says left. A bright lamp says right.
-Keep only that outer third. Different designs split apart at their first disagreement. Each design pins down one point.
-Each collection fits inside the other. A theorem called Cantor Bernstein turns that into an exact match.
-So we have two sizes of infinity. The staircase, and the line. Is there a size strictly between them?
-The continuum hypothesis says no. The line has the very next infinite size after the staircase.
-Gödel showed that if ZFC is consistent, adding that answer keeps it consistent.
-Cohen showed the same for the opposite answer. A size in between can exist instead.
-The diagrams show order, not distance. Both extensions keep every rule we used to build the staircase.
-Neither answer follows from ZFC alone, assuming consistency. Different answers in separate systems are not a contradiction inside one.
+Our lighting designs are exactly as numerous as points on the real line. That means we can pair them up, with nothing left over.
+First, list the fractions. Each cut gives a pattern. Light a lamp if its fraction belongs to that cut. Different cuts give different patterns.
+Now go the other way. Divide a strip into thirds. If the first lamp is off, keep the left third. If it is on, keep the right third.
+Repeat with each lamp. The first different switch sends two designs into separate pieces. Each design pins down one point.
+Each collection fits inside the other without collisions. A theorem named after Cantor and Bernstein turns that into an exact pairing.
+We have two sizes of infinity. The staircase, and the line. Is there a size strictly between them?
+The continuum hypothesis is a proposed answer. It says no. The line has the very next infinite size after the staircase.
+Consistent means no statement can be both proved and disproved. Gödel showed that if our rules are consistent, adding that answer keeps them consistent.
+Paul Cohen showed the same for the opposite answer. There can be a size in between, instead.
+What about our original rule book? Nobody has found a contradiction in ZFC. That is not a proof that there isn’t one.
+Assuming our rules are consistent, neither answer follows from them alone. Two rule books disagreeing is not one rule book contradicting itself.
 # The fifth tile
-Back to our entrance. Four ordinary square corners make a full turn. Five would overlap.
-On a flat plane, through a point off a line, exactly one straight line never meets the first.
-Change that rule. In hyperbolic geometry, infinitely many straight lines through the point miss the first line.
-Here is a map of that world inside a disk. Straight paths appear as diameters or arcs meeting the rim at right angles.
-The rim is infinitely far away. The map shrinks distant tiles, but preserves angles.
-Now we can make a regular tile with four equal sides and four angles of just seventy two degrees.
-Five of those angles make a full turn. Five equal tiles fit exactly around a corner.
-Reflect the tile across its edges. Then do it again. A whole floor blooms from that one decision.
-Every tile here is the same size to someone walking on the floor. Watch what happens as we move.
+Back to the entrance! A full turn is three hundred and sixty degrees. Four ordinary square corners use it all up.
+On a flat floor, take a line and a point off it. Exactly one straight line through that point never meets the first line.
+Change that rule. Let infinitely many straight lines through our point miss the first. This is called hyperbolic geometry.
+Here is a map of that world, inside a circle. Straight paths look like lines through the centre, or curves meeting the rim at right angles.
+The rim is infinitely far away. The map makes distant tiles look smaller, but shows their angles correctly.
+Now we can make a square with four equal sides and four equal angles of just seventy two degrees.
+Five times seventy two? Three hundred and sixty. Five equal tiles fit exactly around a corner!
+Flip the tile across each edge, as if in a mirror. Then do it again. A whole floor blooms from that one decision.
+Every tile is the same size to someone walking on that floor. Watch what happens as we move.
 # What did we invent?
-We did not break the old geometry. Both floors can be studied inside the very same set theory.
-From an empty set to a palace with impossible floors. Which part did we invent, and which part did we discover?
+The kitchen floor is still perfectly safe. Both kinds of floor can be studied using the same rules about sets.
+From an empty set to a palace with impossible floors. Which part did we invent? And which part did we discover?
 We chose the rules. But once we chose them, even the fifth tile had to find its place.

@@ -1,0 +1,53 @@
+<p><strong>ZFC, pronounced “zed, eff, see”:</strong> Z for Ernst Zermelo, F for Abraham Fraenkel and C for the axiom of Choice. Set theory studies collections and what belongs to them. ZFC is one way of laying foundations for mathematics, not a law that all mathematics must use.</p>
+<details open><summary>What are the ten starting points?</summary>
+<p>The film gives each rule a job. Two headings are <strong>schemas</strong>: recipes that give a rule for each suitable statement written in the language of sets. That language uses membership, equality and logic, including words such as “every” and “some”.</p>
+<ul>
+<li><strong>Empty set:</strong> a collection with nothing in it exists. Braces show the contents, so { } has no members, but { { } } has one. This starting point can also be proved: filter any existing set with the impossible condition “is different from itself”.</li>
+<li><strong>Extensionality:</strong> sets with the same members are equal. Changing the order or repeating a name makes no difference.</li>
+<li><strong>Pairing:</strong> put two given objects into one set with no other members. Use the same one twice to make a one-member set.</li>
+<li><strong>Union:</strong> empty a collection of boxes into one box, keeping their contents. Only remove one layer.</li>
+<li><strong>Infinity:</strong> some set contains zero and, with each step, the next step. It may also contain extras.</li>
+<li><strong>Separation:</strong> start with a set and keep just the members that pass a stated test. It is not permission to collect absolutely everything satisfying any description.</li>
+<li><strong>Power set:</strong> gather every possible selection from a set, including nothing and everything.</li>
+<li><strong>Replacement:</strong> if a stated rule gives exactly one result per input, gather the results for any set of inputs. Different inputs may give the same result.</li>
+<li><strong>Foundation:</strong> every nonempty set has a member that shares no members with it. Banning finite loops is one consequence, not the whole rule.</li>
+<li><strong>Choice:</strong> for any set of nonempty collections there is a way to assign one member to each. In the numbered-key example each key in a room has its own natural-number label.</li>
+</ul>
+<a href="https://plato.stanford.edu/entries/set-theory/">Stanford Encyclopedia of Philosophy: Set Theory</a>
+</details>
+<details><summary>How can numbers be sets?</summary>
+<p>We chose one way to represent numbers. We could use another if it preserved the same relationships. Writing <strong>S(n)</strong> for the next step after n, the rule is S(n) = n ∪ {n}. The symbol ∪ means “combine the contents”. Each earlier number becomes a member of each later one.</p>
+<p>We can define addition one step at a time: adding zero changes nothing; adding the next number moves the answer one step further. So 2 + 3 is S(S(S(2))). Multiplication repeats addition. This reuse of an earlier answer is called <strong>recursion</strong>.</p>
+<p>Parentheses, unlike braces, remember order. The pair (a, b) can be represented by {{a}, {a, b}}. The entry common to the inner sets is a. If there is no other entry, then b is also a. This is Kuratowski’s way of making an ordered pair.</p>
+<p>One account (a, b) represents a minus b. Accounts (a, b) and (c, d) match when a + d = c + b. For fractions with positive bottom numbers, compare a × d with c × b instead. A bundle of all matching descriptions is called an <strong>equivalence class</strong>.</p>
+<p>A <strong>cut</strong> is a selection of the rational numbers: some but not all, with everything below each selected number included, and no last selected number. The square-root example works because squaring means multiplying a number by itself: A² means A × A. The dot on the line marks the boundary; it is not itself a fraction.</p>
+<a href="https://plato.stanford.edu/entries/dedekind-foundations/">Dedekind’s work on number systems</a>
+</details>
+<details><summary>Why does the missing pattern always escape?</summary>
+<p>Give every address a proposed subset. Form D by keeping each address that is missing from its own assigned subset. If some address d was assigned D, then d would be in D exactly when d was not in D. That is impossible. The argument works for <em>any</em> set of addresses, not just numbers.</p>
+<p>The screen shows six rows, never infinity itself. Every individual address gives a place to check. The new row is different from each listed row, regardless of how the unseen lamps are set.</p>
+<p>For a deeper distinction, start with the natural numbers, then repeatedly form the set of all subsets. The sizes are called the <strong>beth numbers</strong>. The union of these numbered floors has the smallest size at least as large as every floor. It is strictly larger than each single floor, since the very next floor is larger. Replacement lets us collect the floors in the first place.</p>
+</details>
+<details><summary>Why do two dots sometimes describe one set?</summary>
+<p>A diagram of dots and arrows is a <strong>graph</strong>. A marked starting dot is the root. Follow arrows to read what a set contains. Under the alternative rule in Peter Aczel’s account, each diagram reachable from its root gives one assignment of sets to its dots. The same set may appear more than once.</p>
+<p>Match the single dot to both dots of the two-dot loop. Whichever side you start on, every arrow can be matched on the other side and the new pair is still matched. This is a <strong>bisimulation</strong>. Replacing Foundation with the alternative rule is stronger than merely removing Foundation.</p>
+<a href="https://plato.stanford.edu/entries/nonwellfounded-set-theory/">Non-wellfounded Set Theory</a>
+</details>
+<details><summary>Does every space have building blocks?</summary>
+<p>In a vector space you can add things called vectors and multiply them by numbers. Arrows are one example. A <strong>basis</strong> lets you write each vector in exactly one way as a sum of scaled building blocks, using only finitely many at a time. Zero amounts do not count as extra terms.</p>
+<p>The claim for <em>every</em> vector space over every allowed number system is equivalent to Choice. That is not a claim that the two ordinary directions on a floor require Choice. In some mathematical worlds obeying the other rules, even “infinite” and “contains a never-ending sequence with no repeats” come apart.</p>
+<a href="https://plato.stanford.edu/entries/axiom-choice/">The axiom of choice and equivalent statements</a>
+</details>
+<details><summary>How do the lamps fit inside a line?</summary>
+<p>List fractions by increasing sum of the absolute value of the top and the positive bottom, skipping repeats. There are only finitely many candidates at each sum. A cut becomes a row of lamps. Different cuts differ on at least one fraction.</p>
+<p>Conversely, reading the lamps as instructions to keep the left or right third gives shorter and shorter closed intervals sharing exactly one point. Keeping both endpoints is fine: the discarded middle third creates a gap. This avoids the double descriptions possible with halves. The Cantor–Bernstein theorem says that if each set fits into the other without merging any two members, an exact pairing exists.</p>
+<p><strong>Is there a size in between?</strong> The continuum hypothesis says no. Assuming ZFC is consistent, Gödel showed that “no” can be added safely, and Cohen showed the same for “yes”. Neither proof establishes that ZFC itself is consistent. Under the usual way of describing proofs, consistent ZFC cannot prove its own consistency.</p>
+<a href="https://plato.stanford.edu/entries/continuum-hypothesis/">The continuum hypothesis</a> · <a href="https://plato.stanford.edu/entries/goedel-incompleteness/">Gödel’s incompleteness theorems</a>
+</details>
+<details><summary>Are they really squares?</summary>
+<p>Here “square” means a four-sided figure with equal sides and equal angles, measured <em>in its own geometry</em>. The flat version has four right angles of 90°. The curved versions have four angles of 72° or 60°. Keeping 90° in the definition would rule them out by definition.</p>
+<p>This circular map is called the <strong>Poincaré disk</strong>. It preserves angles, not distances. The drawing shows a finite patch of an endless floor. The small decorations are guides, not additional tile edges. A mathematical model shows what follows from assumptions; measurements are needed to say which model fits physical space.</p>
+<a href="https://mathworld.wolfram.com/PoincareHyperbolicDisk.html">The Poincaré disk</a> · <a href="https://plato.stanford.edu/entries/geometry-19th/">The history of alternative geometries</a>
+</details>
+<h3>Film credits</h3>
+<p>Original motion graphics and score in Rust. British English narration generated locally by Chatterbox, using a synthetic British reference from Kokoro. Type: DM Serif Display and Lato.</p>
