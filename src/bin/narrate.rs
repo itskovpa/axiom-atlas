@@ -1,4 +1,4 @@
-use axiom_atlas::story::{Film, SCRIPT};
+use axiom_atlas::story::{Film, SCRIPT, media};
 use hound::{WavReader, WavWriter};
 use rayon::prelude::*;
 use std::{env, f32::consts::TAU, fs, path::Path, process::Command};
@@ -9,13 +9,13 @@ const ENGINE: &str =
     ".tools/sherpa-onnx-v2.0.4-win-x64-shared-MD-Release/bin/sherpa-onnx-offline-tts.exe";
 
 fn speech((index, text): (usize, &&str)) -> Vec<f32> {
-    let path = format!("out/voice/{index:02}.wav");
+    let path = media(&format!("voice/{index:02}.wav"));
     let script = text
         .replace("Gödel", "Goedel")
         .replace("That's", "That is")
         .replace(['“', '”'], "")
         .replace('-', " ");
-    let key = format!("out/voice/{index:02}.txt");
+    let key = media(&format!("voice/{index:02}.txt"));
     if !Path::new(&path).exists() || fs::read_to_string(&key).ok().as_ref() != Some(&script) {
         let run = Command::new(env::var("TTS").unwrap_or(ENGINE.into()))
             .args([
@@ -89,6 +89,80 @@ fn note(track: &mut [f32], at: f64, pitch: i32, level: f32, sustain: f32) {
     }
 }
 
+#[cfg(feature = "palace")]
+fn score(film: &Film, track: &mut [f32]) {
+    let harmony = [
+        [38, 45, 52, 53, 60, 64, 69],
+        [34, 41, 48, 53, 57, 62, 65],
+        [41, 48, 52, 57, 60, 67, 72],
+        [36, 43, 50, 55, 59, 64, 67],
+        [31, 38, 45, 50, 53, 58, 65],
+        [33, 40, 47, 52, 56, 62, 69],
+    ];
+    for (chapter, first) in film.starts.iter().enumerate() {
+        let enter = film.start(chapter);
+        let end = film.start(chapter + 1);
+        let pulse = [
+            0.56, 0.72, 0.48, 0.53, 0.66, 0.46, 0.50, 0.56, 0.77, 0.61, 0.68, 0.45, 0.72,
+        ][chapter];
+        let mut clock = enter;
+        let mut measure = 0;
+        while clock < end - 2.5 {
+            let chord = harmony[[0, 1, 2, 3, 4, 1, 5, 0][(measure + chapter * 2) % 8]];
+            for (voice, pitch) in chord[..3].iter().enumerate() {
+                note(track, clock + voice as f64 * 0.095, *pitch, 0.010, 2.4);
+            }
+            let order = match chapter {
+                2 | 7 => [1, 2, 3, 4, 5, 6, 5, 4],
+                6 | 8 => [6, 4, 2, 4, 6, 4, 2, 4],
+                11 => [2, 3, 4, 5, 6, 2, 4, 5],
+                _ => [4, 2, 3, 5, 3, 6, 4, 3],
+            };
+            for (tick, voice) in order.into_iter().enumerate() {
+                if matches!(chapter, 0 | 1 | 4 | 8 | 10) && tick % 2 == 1 {
+                    continue;
+                }
+                let at = clock + pulse * tick as f64;
+                if at >= end - 0.8 {
+                    break;
+                }
+                note(track, at, chord[voice], 0.009, 0.72);
+                note(track, at + 1.5 * pulse, chord[voice] + 12, 0.0025, 0.54);
+            }
+            measure += 1;
+            clock += 8. * pulse;
+        }
+        for cue in &film.cues[*first
+            ..film
+                .starts
+                .get(chapter + 1)
+                .copied()
+                .unwrap_or(film.cues.len())]
+        {
+            if cue.beat == 0 || matches!((chapter, cue.beat), (5, 3..=5) | (6, 2..=4) | (11, 6..=8))
+            {
+                note(
+                    track,
+                    cue.start,
+                    [74, 77, 81, 84, 86][cue.beat % 5],
+                    0.019,
+                    0.84,
+                );
+            }
+        }
+    }
+    for (index, pitch) in [38, 45, 50, 57, 64, 66, 69, 76, 81].into_iter().enumerate() {
+        note(
+            track,
+            film.duration - 4.1 + index as f64 * 0.13,
+            pitch,
+            0.022,
+            1.9,
+        );
+    }
+}
+
+#[cfg(not(feature = "palace"))]
 fn score(film: &Film, track: &mut [f32]) {
     let chords = [
         [38, 45, 54, 61, 64, 69],
@@ -136,7 +210,7 @@ fn score(film: &Film, track: &mut [f32]) {
 }
 
 fn main() {
-    fs::create_dir_all("out/voice").unwrap();
+    fs::create_dir_all(media("voice")).unwrap();
     let lines = SCRIPT
         .lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
@@ -177,7 +251,7 @@ fn main() {
     let film = Film::new(&times);
     score(&film, &mut track);
     let mut output = WavWriter::create(
-        "out/mix.wav",
+        media("mix.wav"),
         hound::WavSpec {
             channels: 1,
             sample_rate: RATE as u32,
@@ -194,17 +268,17 @@ fn main() {
             .unwrap();
     }
     output.finalize().unwrap();
-    fs::write("out/times.txt", times).unwrap();
+    fs::write(media("times.txt"), times).unwrap();
     let status = Command::new(env::var("FFMPEG").unwrap_or(".tools/ffmpeg.exe".into()))
         .args([
             "-v",
             "error",
             "-y",
             "-i",
-            "out/mix.wav",
+            &media("mix.wav"),
             "-b:a",
             "112k",
-            "out/audio.mp3",
+            &media("audio.mp3"),
         ])
         .status()
         .unwrap();

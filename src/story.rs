@@ -1,4 +1,16 @@
+#[cfg(not(feature = "palace"))]
 pub const SCRIPT: &str = include_str!("../film.txt");
+#[cfg(feature = "palace")]
+pub const SCRIPT: &str = include_str!("../palace.txt");
+
+pub fn media(file: &str) -> String {
+    let directory = if cfg!(feature = "palace") {
+        "out/palace"
+    } else {
+        "out"
+    };
+    format!("{directory}/{file}")
+}
 
 pub struct Cue {
     pub chapter: usize,
