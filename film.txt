@@ -1,0 +1,80 @@
+# A triangle that breaks the rules?
+Can a triangle have three right angles?
+Draw one on a flat sheet of paper, and it sounds impossible.
+But give me a plane ticket, and I can show you one.
+The secret is hiding in a word you might have heard in math class. An axiom.
+
+# What counts as an axiom?
+An axiom is a statement we accept as a starting point, without proving it inside that system.
+Imagine you're designing a tiny airline. Let's give it just two rules.
+Rule one. For every direct flight, there's a direct flight back.
+Rule two. There's a direct flight from Aspen to Boston.
+Can you get from Boston to Aspen without changing planes?
+Yes. Take the flight in rule two, and apply rule one to it. That's a proof.
+The return flight is a theorem. That's a statement we proved from our starting points.
+Drop the first rule. A return flight is still possible, but it's no longer guaranteed.
+
+# Who chose the starting points?
+Why pick one starting point rather than another? Often, we start by noticing a pattern.
+Count passengers. After any whole number, you can count one more.
+In arithmetic, we can take that idea as a rule, even for numbers too big to write down.
+Geometry grew partly out of practical problems, like measuring land.
+Around three hundred B C, Euclid organized geometry around five postulates, plus some common assumptions.
+For example, you can draw a straight line segment between any two distinct points.
+Five was a choice for that book. It was never a count of all the axioms in math.
+
+# How many axioms are there?
+There's no single total. First, you have to ask which system we're talking about.
+Even our two airline rules could be joined with the word “and.” One statement, same information.
+For a much bigger example, take ZFC, a common foundation for mathematics.
+It's about sets. A set is a collection, like the passengers on our plane.
+One axiom says that any two objects in this system can be collected into a pair.
+Another starting point is really a recipe. Start with a set and keep just the members that pass a test.
+From these numbers, keep the even ones. Or keep the ones bigger than three.
+There's a separate axiom for each test written in the language of the theory.
+So the usual first-order version of ZFC has infinitely many axioms, described in a short list.
+
+# The flight around a triangle
+Back to our triangle. On a flat plane, draw a parallel line through the top corner.
+The two bottom angles fit up here, on either side of the top angle.
+Together, they make a straight line. That's why the angles add up to one hundred eighty degrees.
+That proof used a rule about parallels. What if the surface isn't flat?
+On a globe, the straightest paths follow great circles, like the equator.
+Start at the North Pole. Fly straight south to the equator.
+Turn ninety degrees. Fly east, a quarter of the way around the world.
+Turn ninety degrees again, and fly north, right back to the pole.
+Those two paths meet at the pole at a right angle, too.
+Three right angles. Two hundred seventy degrees. There's our impossible triangle.
+On a sphere, any two different great circles meet. There's no parallel for our old proof to use.
+
+# Invented or discovered?
+Can we change the rules on purpose? Yes. Take a line, and a point off it.
+In flat geometry, exactly one line through that point never meets the first line.
+In hyperbolic geometry, there are infinitely many. Here, the rim is a boundary you never reach.
+These are different mathematical worlds. Which one should we use for the real world?
+For a runway, a flat map works beautifully. For a trip around Earth, curvature matters.
+We use measurements to see how well a model fits. An axiom alone can't tell us the shape of the universe.
+Some people think mathematical truths exist even if no human ever finds them. Others emphasize the rules we invent.
+There's no settled answer. But once we choose the rules, we don't get to choose what follows.
+
+# When rules really clash
+Different answers in different systems aren't a contradiction.
+A system is consistent if it can't prove both a statement and its opposite.
+Put both airline rules back. They guarantee a direct flight from Boston to Aspen.
+Now add a third rule. There is no direct flight from Boston to Aspen.
+The same flight must exist, and must not exist. No airline can obey all three rules.
+Has that ever happened in real mathematics? Yes. An early idea said any property could define a set.
+Bertrand Russell asked about the set of all sets that don't contain themselves.
+Does that set contain itself? If it does, it fails its own test. If it doesn't, it passes.
+That's a genuine contradiction. Modern ZFC avoids this trap by restricting how sets can be formed.
+
+# What can we prove?
+So, is mathematics safe? No contradiction is known in ZFC. That's not the same as a proof of consistency.
+In nineteen thirty one, Kurt Gödel showed why there's a limit to checking a system from the inside.
+Take a consistent system with proofs a computer can check, strong enough to handle ordinary arithmetic.
+It can't prove its own consistency in the usual formal way.
+A stronger system may prove it, but that uses extra assumptions.
+And some statements can be neither proved nor disproved from those rules.
+That's incompleteness. Neither answer is provable. A contradiction would mean both answers are provable.
+So the next time someone says a triangle adds up to one hundred eighty degrees, ask one more question.
+What are we assuming about the world we're drawing it on?
