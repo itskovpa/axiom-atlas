@@ -33,7 +33,6 @@ dependencies = [
  "base64",
  "hound",
  "image",
- "js-sys",
  "rayon",
  "resvg",
  "serde_json",

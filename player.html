@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axioms · Where math begins</title>
+<style>
+@font-face{font-family:Lato;font-weight:400;src:url(data:font/ttf;base64,@Lato-Regular@)}
+@font-face{font-family:Lato;font-weight:700;src:url(data:font/ttf;base64,@Lato-Bold@)}
+@font-face{font-family:'DM Serif Display';src:url(data:font/ttf;base64,@DMSerifDisplay-Regular@)}
+@font-face{font-family:'DM Serif Display';font-style:italic;src:url(data:font/ttf;base64,@DMSerifDisplay-Italic@)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#060d19;--ink:#fff3d8;--gold:#ffbf58;--aqua:#83ebd4;--dim:#b6cddd;--rule:#283950;--hover:#172a41;accent-color:var(--gold);scrollbar-color:#466081 var(--base);font:17px/1.45 Lato,sans-serif;color:var(--ink)}
+body{margin:0;background:var(--base)}
+::selection{background:var(--aqua);color:var(--base)}
+[hidden]{display:none!important}
+button,input,select{cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}
+button,select{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:8px 11px;border-radius:8px;font-weight:700;line-height:1.15}
+select{padding:5px;max-width:81px;font-size:16px}
+option{background:var(--base)}
+button:hover,select:hover,.choice:hover{background:var(--hover)}
+button:active{transform:translateY(1px)}
+button[aria-expanded=true],button[aria-pressed=true]:not(.solid){color:var(--aqua);background:var(--hover)}
+button[disabled]{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.solid{background:var(--gold);color:var(--base);border-radius:100px;padding:11px 22px}
+.solid:hover{background:#ffcf80}
+button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#player{margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:safe center;padding:8px 12px;background:var(--base)}
+#player:fullscreen{overflow:auto}
+#wrap{width:min(100%,1296px,calc((100svh - 176px) * 1.7778));min-width:min(100%,660px);margin:0 auto}
+#player.trying #wrap{width:min(100%,1190px,calc((100svh - 292px) * 1.7778))}
+#stage{position:relative;container-type:inline-size;isolation:isolate;width:100%}
+#art{width:100%;aspect-ratio:16/9;overflow:hidden;background-size:cover;background-color:#081428;cursor:pointer;user-select:none;touch-action:manipulation}
+#art svg{width:100%;height:auto;display:block}
+.sky{background-image:url(data:image/jpeg;base64,@sky.jpg@)}
+.paper{background-image:url(data:image/jpeg;base64,@paper.jpg@)}
+.earth{background-image:url(data:image/jpeg;base64,@earth.jpg@)}
+#start{position:absolute;top:64%;left:6.4%;padding:1.18cqw 2.3cqw;font-size:clamp(16px,2.1cqw,28px);gap:1cqw}
+#start svg{width:0.93em;height:0.93em}
+#start small{font-weight:400;font-variant-numeric:tabular-nums;font-size:.81em;padding-left:.3em}
+#loading{position:absolute;top:42%;left:8%;color:var(--ink);font-size:clamp(16px,3cqw,26px);max-width:80%;background:#081428}
+#subtitles{position:absolute;bottom:1.2%;width:100%;padding:0 6%;text-align:center;pointer-events:none;line-height:1.38;font-size:2cqw;text-wrap:balance}
+#caption{box-decoration-break:clone;-webkit-box-decoration-break:clone;background:#040d1df2;padding:.1em .45em;border-radius:4px;color:#fff}
+#controls{padding:0 3px}
+#timeline{position:relative;margin:0 8px;display:flex;align-items:center;height:25px}
+#seek{appearance:none;display:block;background:transparent;margin:0;width:100%;height:25px;z-index:2;--played:0%}
+#seek::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(to right,var(--gold) var(--played),#48607b var(--played))}
+#seek::-moz-range-track{height:5px;border-radius:8px;background:linear-gradient(to right,var(--gold) var(--played),#48607b var(--played))}
+#seek::-webkit-slider-thumb{appearance:none;margin-top:-5px;background:var(--gold);width:15px;height:15px;border-radius:50%}
+#seek::-moz-range-thumb{background:var(--gold);width:15px;height:15px;border:none;border-radius:50%}
+#marks{position:absolute;inset:0;pointer-events:none;z-index:3}
+#marks i{position:absolute;top:10px;height:5px;width:3px;background:var(--base)}
+.row,#tabs,.choice{display:flex;gap:6px;align-items:center}
+#play{color:var(--gold)}
+#time{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0 10px 0 3px}
+#where{border-left:1px solid var(--rule);padding:0 19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.space{flex:1}
+#tabs{margin-top:7px;padding-top:8px;border-top:1px solid var(--rule);color:var(--dim);font-size:16px}
+#tabs svg{width:20px;height:20px}
+.choice{cursor:pointer;border-radius:8px;min-height:44px;padding:0 9px;white-space:nowrap}
+.choice input{margin:0 5px 0 0;width:17px;height:17px}
+#panel,#lab{border-top:1px solid var(--rule);margin-top:10px;padding:16px 10px 22px}
+#lab{margin:0;border-bottom:1px solid var(--rule);padding:10px 0 12px}
+#lab .row{flex-wrap:wrap;gap:8px}
+#prompt{font-size:18px;font-weight:700;margin:0 0 9px}
+#answer{margin:5px 0 0;color:var(--aqua);font-size:16px}
+#options{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#options button{border:1px solid #53677d;font-size:16px}
+#options button[aria-pressed=true]{border-color:var(--aqua)}
+#options button[aria-pressed=true]::before{content:'';width:7px;height:7px;border-radius:100%;background:currentColor}
+#angle{width:clamp(130px,32vw,435px);height:34px}
+#degrees{font-variant-numeric:tabular-nums;width:58px;font-weight:700;text-align:center}
+#panel{max-height:53svh;overflow:auto;scrollbar-gutter:stable}
+#panel h2,#panel h3{margin:0;font:normal 30px/1.2 'DM Serif Display',serif}
+#panel h3{font-size:24px;margin-top:1.3em;color:var(--gold)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;margin-top:10px}
+#list button{justify-content:flex-start;text-align:left;border-bottom:1px solid var(--rule);border-radius:0;font-size:18px;line-height:1.4;padding:14px 6px}
+#list span{color:var(--gold);font-size:16px;font-variant-numeric:tabular-nums;min-width:48px}
+#list button[aria-current=true],#transcript button[aria-current=true]{color:var(--aqua)}
+#reading{max-width:73ch;margin:0 auto;line-height:1.65;color:var(--dim)}
+#transcript button{text-align:left;font-weight:400;line-height:1.55;display:flex;align-items:flex-start;color:var(--dim);padding:6px 0}
+#transcript time{min-width:52px;color:var(--gold);font-variant-numeric:tabular-nums;font-size:16px}
+a{color:var(--aqua);text-underline-offset:.2em}
+li{margin:10px 0} ul{padding-left:22px}
+#sources{scroll-margin:10px}
+@media(max-width:850px){#where{font-size:15px;max-width:29vw;padding:0 8px}.row,#tabs{gap:1px}#tabs{font-size:15px}#tabs button{padding:6px}#list{grid-template-columns:1fr}}
+@media(max-width:690px){#player{padding:0;justify-content:flex-start}#controls,#panel,#lab{padding-inline:9px}#tabs{flex-wrap:wrap;justify-content:space-between}#tabs svg,#where,#tabs .space{display:none}#tabs .choice{width:100%;justify-content:center}#time{margin:0 2px;font-size:13px}#toolbar button{min-width:36px;padding:5px}#toolbar svg{width:20px}#speed{font-size:14px;max-width:65px}#subtitles{position:static;font-size:16px;padding:6px 8px;min-height:77px;display:grid;place-items:center}#caption{background:none;padding:0}#start{min-height:36px;font-size:15px;padding:8px 13px;top:36cqw}#prompt{font-size:16px}#options button{padding:7px;font-size:14px}#lab .solid{min-height:40px;padding:9px 16px;font-size:15px}#lab .space{display:none}#answer{font-size:15px}#panel{max-height:none}#panel h2{font-size:25px}}
+@media(max-width:380px){#prev{display:none}#tabs{font-size:14px}#tabs button{padding:6px 4px}#start small{display:none}}
+@media(max-height:520px) and (orientation:landscape){#player{justify-content:start;padding:0}#wrap,#player.trying #wrap{min-width:0;width:min(100%,calc((100svh - 72px)*1.7778))}#where{display:none}#player.trying #wrap{width:min(100%,580px)}#tabs{flex-wrap:wrap}#subtitles{position:absolute;font-size:2.5cqw;min-height:0}#caption{background:#040d1df2}#start{top:36cqw}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+@media(max-width:440px){#notes span{display:none}#tabs button{padding-inline:7px}#tabs .choice{justify-content:flex-start}#options button{gap:4px;padding-inline:5px}}
+</style>
+</head>
+<body>
+<main id="player" aria-label="Axioms: Where math begins">
+  <div id="wrap">
+    <audio id="audio" preload="auto" src="data:audio/mpeg;base64,@audio.mp3@"></audio>
+    <div id="stage">
+      <div id="art" role="img" aria-label="Axioms. Where math begins." data-action="screen"></div>
+      <div id="loading" role="status">Opening the film… If it doesn’t start, open this file in a current browser with JavaScript enabled.</div>
+      <button id="start" class="solid" data-action="play" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3 21 12 5 21Z"/></svg>Play film <small id="length"></small></button>
+      <div id="subtitles" hidden><span id="caption"></span></div>
+    </div>
+    <section id="lab" aria-label="Experiment" hidden>
+      <p id="prompt"></p>
+      <div class="row"><div id="options"></div><span class="space"></span><button class="solid" id="continue" data-action="play">Continue film</button></div>
+      <p id="answer" aria-live="polite"></p>
+    </section>
+    <div id="controls">
+      <div id="timeline"><input type="range" step="0.01" min="0" value="0" id="seek" aria-label="Film position"><div id="marks"></div></div>
+      <div class="row" id="toolbar">
+        <button id="prev" data-action="prev" aria-label="Previous chapter" title="Previous chapter"><svg viewBox="0 0 24 24"><path d="M5 4v16M20 5 9 12l11 7Z"/></svg></button>
+        <button id="play" data-action="play" aria-label="Play" title="Play (Space)"><svg viewBox="0 0 24 24" id="playicon"><path fill="currentColor" d="M5 3 21 12 5 21Z"/></svg></button>
+        <button id="next" data-action="next" aria-label="Next chapter" title="Next chapter"><svg viewBox="0 0 24 24"><path d="M19 4v16M4 5l11 7-11 7Z"/></svg></button>
+        <span id="time"></span><span id="where"></span><span class="space"></span>
+        <button id="mute" data-action="mute" aria-label="Mute" title="Mute (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="waves" d="M16 8q4 4 0 8M19 4q8 8 0 16"/></svg></button>
+        <button id="cc" data-action="cc" aria-pressed="false" aria-label="English captions" title="English captions (C)"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="M10 10a3 3 0 1 0 0 4M19 10a3 3 0 1 0 0 4"/></svg></button>
+        <select id="speed" aria-label="Playback speed" title="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+        <button id="full" data-action="full" aria-label="Fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      </div>
+      <nav id="tabs" aria-label="Film tools">
+        <button id="chapters" data-action="chapters" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg>Chapters</button>
+        <button id="labs" data-action="labs" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2Z"/></svg>Experiments</button>
+        <button id="notes" data-action="notes" aria-label="Transcript and sources" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Transcript<span> &amp; sources</span></button>
+        <span class="space"></span><label class="choice"><input type="checkbox" id="auto" checked>Pause for experiments</label>
+      </nav>
+    </div>
+    <section id="panel" hidden>
+      <div class="row"><h2 id="paneltitle"></h2><span class="space"></span><button data-action="close" aria-label="Close panel"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+      <div id="list"></div>
+      <div id="reading" hidden>
+        <p>Choose a line to hear it in the film. <a href="#sources">Jump to sources</a></p>
+        <div id="transcript"></div>
+        <h3 id="sources">Sources &amp; further questions</h3>
+        <p><strong>Is a postulate an axiom?</strong> Today the words often mean the same thing. Euclid distinguished five geometric postulates from five common notions. Modern accounts of Euclidean geometry spell out more assumptions.</p>
+        <ul>
+          <li>Euclid, <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookI/bookI.html">Elements, Book I</a> and <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI32.html">Proposition 32</a>, edited by David E. Joyce.</li>
+          <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/geometry-19th/">Geometry in the 19th Century</a>. See also MathWorld on <a href="https://mathworld.wolfram.com/SphericalTriangle.html">spherical triangles</a>.</li>
+        </ul>
+        <p><strong>What does ZFC include?</strong> Typical presentations cover when sets are equal, the empty set, pairs, unions, sets of subsets, infinity, foundation, choice, and two recipes called separation and replacement. The recipes give one axiom per suitable formula. Lists vary because some rules can be derived from others.</p>
+        <ul>
+          <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/set-theory/">Set Theory</a> and <a href="https://plato.stanford.edu/entries/russell-paradox/">Russell’s Paradox</a>.</li>
+          <li>Two philosophical perspectives: <a href="https://plato.stanford.edu/entries/platonism-mathematics/">Platonism</a> and <a href="https://plato.stanford.edu/entries/formalism-mathematics/">formalism</a>.</li>
+        </ul>
+        <p><strong>What does Gödel’s result say?</strong> For a consistent, effectively axiomatized theory containing enough arithmetic, there are undecidable statements. Under the usual conditions for representing proofs it cannot prove its own standard consistency statement. This does not show that the theory is inconsistent.</p>
+        <ul><li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/goedel-incompleteness/">Gödel’s Incompleteness Theorems</a>.</li></ul>
+        <h3>Film credits</h3>
+        <p>Original animation and score made in Rust. Synthetic narration: Kokoro, Heart voice, via sherpa-onnx. Coastlines: Natural Earth. Type: DM Serif Display and Lato, available under the SIL Open Font License.</p>
+        <details><summary>Font licenses</summary><div style="white-space:pre-line">@LICENSES@</div></details>
+        <p>Space plays or pauses. Left and right skip five seconds. C toggles captions, M toggles sound and F toggles fullscreen.</p>
+      </div>
+    </section>
+  </div>
+  <script type="text/plain" id="times">@TIMES@</script>
+</main>
+<script>
+@BINDINGS@
+wasm_bindgen({module_or_path:Uint8Array.from(atob('@atlas_bg.wasm@'),byte=>byte.charCodeAt(0))});
+</script>
+</body>
+</html>

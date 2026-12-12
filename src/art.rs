@@ -2,6 +2,7 @@ use crate::story::Film;
 use std::f64::consts::{PI, TAU};
 use std::fmt::Write;
 mod lessons;
+pub use lessons::timetable;
 mod triangles;
 
 pub type Point = (f64, f64);

@@ -225,6 +225,16 @@ impl Studio {
             html = html.replace(&format!("@{file}@"), &encode(&format!("out/{file}")));
         }
         html = html
+            .replace(
+                "@LICENSES@",
+                &format!(
+                    "{}\n\n{}",
+                    include_str!("../../../assets/lato-OFL.txt"),
+                    include_str!("../../../assets/dmserifdisplay-OFL.txt")
+                )
+                .replace('&', "&amp;")
+                .replace('<', "&lt;"),
+            )
             .replace("@TIMES@", &fs::read_to_string("out/times.txt").unwrap())
             .replace("@BINDINGS@", &fs::read_to_string("out/atlas.js").unwrap());
         fs::write("out/Axioms.html", html).unwrap();
